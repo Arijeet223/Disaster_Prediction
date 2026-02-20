@@ -48,34 +48,88 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     btnConfirmName.addEventListener('click', () => {
+        AppState.role = 'Citizen'; // Default role
         document.getElementById('welcome-name').textContent = AppState.name;
-        showScreen('screen-role');
+        showScreen('screen-home');
     });
 
-    // ── Screen 4: Role Events ──────────────────────────────────────────────
-    document.querySelectorAll('.role-card').forEach(card => {
-        card.addEventListener('click', () => {
-            // Visual selection (though we auto-advance)
-            document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
-            card.classList.add('selected');
+    // ── Screen 4: Home Menu Events ─────────────────────────────────────────
+    const btnMenuAi = document.getElementById('btn-menu-ai');
+    const btnMenuGuide = document.getElementById('btn-menu-guide');
+    const btnMenuSos = document.getElementById('btn-menu-sos');
 
-            AppState.role = card.dataset.role;
-
-            // Auto advance after short delay for UX
-            setTimeout(() => {
-                showScreen('screen-chat');
-                import('./chat.js').then(c => c.initMobileChat());
-            }, 300);
+    if (btnMenuAi) {
+        btnMenuAi.addEventListener('click', () => {
+            showScreen('screen-chat');
+            import('./chat.js').then(c => c.initMobileChat());
         });
-    });
+    }
+
+    if (btnMenuGuide) {
+        btnMenuGuide.addEventListener('click', () => {
+            showScreen('screen-guidance');
+        });
+    }
+
+    if (btnMenuSos) {
+        btnMenuSos.addEventListener('click', () => {
+            const modalSos = document.getElementById('sos-modal');
+            modalSos.classList.add('active');
+        });
+    }
+
+    const btnMenuNgo = document.getElementById('btn-menu-ngo');
+    if (btnMenuNgo) {
+        btnMenuNgo.addEventListener('click', () => {
+            AppState.role = 'NGO';
+            showScreen('screen-report');
+            import('./report.js').then(r => r.initReportScreen());
+        });
+    }
+
+    const btnMenuAuth = document.getElementById('btn-menu-auth');
+    if (btnMenuAuth) {
+        btnMenuAuth.addEventListener('click', () => {
+            AppState.role = 'Authorities';
+            showScreen('screen-report');
+            import('./report.js').then(r => r.initReportScreen());
+        });
+    }
+
+    // ── Screen 4B: Guidance Events ─────────────────────────────────────────
+    const btnBackGuideHome = document.getElementById('btn-back-guide-home');
+    if (btnBackGuideHome) {
+        btnBackGuideHome.addEventListener('click', () => {
+            showScreen('screen-home');
+        });
+    }
+
 
     // ── Screen 5: Chatbot Events ───────────────────────────────────────────
+    const btnBackChatName = document.getElementById('btn-back-chat-name');
+    if (btnBackChatName) {
+        btnBackChatName.addEventListener('click', () => {
+            showScreen('screen-home'); // Back button now goes to Home Menu
+        });
+    }
+
     const btnSos = document.getElementById('btn-sos');
     const modalSos = document.getElementById('sos-modal');
     const btnCloseSos = document.getElementById('btn-close-sos');
+    const btnBackSos = document.getElementById('btn-back-sos'); // New top-left back button
 
     btnSos.addEventListener('click', () => modalSos.classList.add('active'));
     btnCloseSos.addEventListener('click', () => modalSos.classList.remove('active'));
+    if (btnBackSos) btnBackSos.addEventListener('click', () => modalSos.classList.remove('active'));
+
+    const btnSosOpenReport = document.getElementById('btn-sos-open-report');
+    if (btnSosOpenReport) {
+        btnSosOpenReport.addEventListener('click', () => {
+            modalSos.classList.remove('active');
+            showScreen('screen-report');
+            import('./report.js').then(r => r.initReportScreen());
+        });
+    }
 
     const btnNearbyHelp = document.getElementById('btn-nearby-help');
     btnNearbyHelp.addEventListener('click', () => {
@@ -90,6 +144,14 @@ document.addEventListener('DOMContentLoaded', () => {
     btnBackChat.addEventListener('click', () => {
         showScreen('screen-chat');
     });
+
+    // ── Screen 7: Report Events ────────────────────────────────────────────
+    const btnBackReportChat = document.getElementById('btn-back-report-chat');
+    if (btnBackReportChat) {
+        btnBackReportChat.addEventListener('click', () => {
+            showScreen('screen-home');
+        });
+    }
 });
 
 // ── Screen Manager ──────────────────────────────────────────────────────────

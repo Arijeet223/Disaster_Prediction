@@ -76,30 +76,103 @@
         </section>
 
         <!-- ==========================================
-         SCREEN 4: ROLE SELECTION
+         SCREEN 4: HOME MENU
          ========================================== -->
-        <section id="screen-role" class="screen bg-soft">
-            <div class="content-padded form-screen">
+        <section id="screen-home" class="screen bg-soft">
+            <div class="content-padded form-screen" style="justify-content: center; padding-top: 60px;">
                 <div class="icon-header">👋 <span id="welcome-name"></span></div>
-                <h2 class="prompt-title">How are you using this app?</h2>
-                <p class="prompt-subtitle">This helps tailor emergency guidance to your needs.</p>
+                <h2 class="prompt-title">How can we help?</h2>
+                <p class="prompt-subtitle">Select an option below to proceed.</p>
 
-                <div class="role-grid">
-                    <button class="role-card" data-role="Citizen">
-                        <div class="role-icon">🏠</div>
-                        <div class="role-label">Citizen</div>
-                        <div class="role-desc">I need safety, shelter, and rescue help.</div>
+                <div class="menu-grid">
+                    <button class="menu-card" id="btn-menu-ai">
+                        <div class="menu-icon bg-blue">🤖</div>
+                        <div class="menu-text">
+                            <div class="menu-label">AI Assistance</div>
+                            <div class="menu-desc">Chat with Flood Companion AI</div>
+                        </div>
+                        <div class="menu-arrow">→</div>
                     </button>
-                    <button class="role-card" data-role="NGO">
-                        <div class="role-icon">🤝</div>
-                        <div class="role-label">NGO / Volunteer</div>
-                        <div class="role-desc">I am providing relief and rescues.</div>
+
+                    <button class="menu-card" id="btn-menu-guide">
+                        <div class="menu-icon bg-green">📖</div>
+                        <div class="menu-text">
+                            <div class="menu-label">Survival Guidance</div>
+                            <div class="menu-desc">Immediate steps & safety rules</div>
+                        </div>
+                        <div class="menu-arrow">→</div>
                     </button>
-                    <button class="role-card" data-role="Authorities">
-                        <div class="role-icon">🛡️</div>
-                        <div class="role-label">Authorities</div>
-                        <div class="role-desc">NDRF, Police, or Gov Official.</div>
+
+                    <button class="menu-card" id="btn-menu-sos">
+                        <div class="menu-icon bg-red">🚨</div>
+                        <div class="menu-text">
+                            <div class="menu-label">Emergency SOS</div>
+                            <div class="menu-desc">Call for immediate rescue</div>
+                        </div>
+                        <div class="menu-arrow">→</div>
                     </button>
+
+                    <div style="margin: 16px 0; border-top: 1px dashed var(--border);"></div>
+                    <p class="prompt-subtitle" style="text-align: left; margin: 0;">Responders & Officials</p>
+
+                    <button class="menu-card" id="btn-menu-ngo">
+                        <div class="menu-icon" style="background: #fef3c7; color: #d97706;">🤝</div>
+                        <div class="menu-text">
+                            <div class="menu-label">NGO Portal</div>
+                            <div class="menu-desc">View nearby incident reports</div>
+                        </div>
+                        <div class="menu-arrow">→</div>
+                    </button>
+
+                    <button class="menu-card" id="btn-menu-auth">
+                        <div class="menu-icon" style="background: #f3e8ff; color: #9333ea;">🛡️</div>
+                        <div class="menu-text">
+                            <div class="menu-label">Authority Portal</div>
+                            <div class="menu-desc">Manage all emergency reports</div>
+                        </div>
+                        <div class="menu-arrow">→</div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+         SCREEN 4B: SURVIVAL GUIDANCE
+         ========================================== -->
+        <section id="screen-guidance" class="screen bg-soft">
+            <div class="header-bar">
+                <button id="btn-back-guide-home" class="back-link"
+                    style="margin-right: 12px; font-size: 18px;">←</button>
+                <h2>📖 Survival Guidance</h2>
+            </div>
+            <div class="report-content-scroll">
+                <div class="guide-card">
+                    <div class="guide-icon">🏃</div>
+                    <h3>Evacuation Rules</h3>
+                    <ul>
+                        <li>Leave early before water gets too high.</li>
+                        <li>Turn off mainland electricity and gas.</li>
+                        <li>Do NOT walk through moving water. Even 6 inches can knock you down.</li>
+                    </ul>
+                </div>
+                <div class="guide-card">
+                    <div class="guide-icon">🎒</div>
+                    <h3>Emergency Kit</h3>
+                    <ul>
+                        <li>Water & non-perishable food (3 days)</li>
+                        <li>First aid kit, important medicines</li>
+                        <li>Flashlight, batteries, power bank</li>
+                        <li>Important documents in waterproof bag</li>
+                    </ul>
+                </div>
+                <div class="guide-card">
+                    <div class="guide-icon">🏠</div>
+                    <h3>If Trapped Inside</h3>
+                    <ul>
+                        <li>Move to the highest floor or roof immediately.</li>
+                        <li>Do NOT climb into a closed attic (you may get trapped).</li>
+                        <li>Signal for help with a flashlight or bright cloth.</li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -109,6 +182,8 @@
          ========================================== -->
         <section id="screen-chat" class="screen">
             <div class="chat-header">
+                <button id="btn-back-chat-name" class="back-link"
+                    style="margin-right: 12px; font-size: 18px;">←</button>
                 <div class="chat-header-info">
                     <div class="chat-avatar">🌊</div>
                     <div>
@@ -137,12 +212,18 @@
 
             <!-- SOS Modal overlay -->
             <div id="sos-modal" class="modal-overlay hidden">
+                <button id="btn-back-sos" class="back-link"
+                    style="position: absolute; top: 16px; left: 16px; font-size: 18px; color: white; background: rgba(0,0,0,0.5); border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">←</button>
                 <div class="modal-card">
                     <h3 class="sos-title">🚨 EMERGENCY SOS 🚨</h3>
                     <p>Tap a number below to dial immediately.</p>
                     <a href="tel:1078" class="sos-call-btn">🚒 NDRF (1078)</a>
                     <a href="tel:108" class="sos-call-btn">🚑 Ambulance (108)</a>
                     <a href="tel:112" class="sos-call-btn red">🆘 National Emergency (112)</a>
+                    <hr style="margin: 16px 0; border: none; border-top: 1px solid var(--border);">
+                    <button id="btn-sos-open-report" class="sos-call-btn"
+                        style="background: var(--primary); color: white; border: none; text-align: center; width: 100%;">📝
+                        Report Incident</button>
                     <button id="btn-close-sos" class="btn-ghost mt-3">Cancel</button>
                 </div>
             </div>
@@ -166,6 +247,52 @@
                 <div id="help-places-list" class="places-scroll-list">
                     <div class="loading-places">Searching for nearby emergency services...</div>
                 </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+         SCREEN 7: ROLE-BASED REPORTING
+         ========================================== -->
+        <section id="screen-report" class="screen bg-soft">
+            <div class="header-bar">
+                <button id="btn-back-report-chat" class="back-link">← Back</button>
+                <h2>📝 Incident Reports</h2>
+            </div>
+            <div class="report-content-scroll">
+
+                <!-- CITIZEN PANEL -->
+                <div id="report-panel-citizen" class="report-panel" style="display: none;">
+                    <div class="report-card-form">
+                        <h3>Submit a New Report</h3>
+                        <p class="subtitle">Tell authorities what's happening.</p>
+                        <input type="text" id="rep-cit-name" class="input-form" placeholder="Your Name" readonly>
+                        <input type="text" id="rep-cit-loc" class="input-form" placeholder="Location">
+                        <textarea id="rep-cit-desc" class="input-form" rows="3"
+                            placeholder="Describe the situation (e.g. water entering house, stuck on roof)"></textarea>
+                        <button id="btn-submit-report" class="btn-primary mt-2">Submit Report</button>
+                    </div>
+                    <h3 class="section-heading">My Reports</h3>
+                    <div id="cit-my-reports-list"></div>
+                </div>
+
+                <!-- NGO PANEL -->
+                <div id="report-panel-ngo" class="report-panel" style="display: none;">
+                    <div class="report-card-form">
+                        <h3>Find Nearby Incidents</h3>
+                        <p class="subtitle">Enter your location to see citizens needing help.</p>
+                        <input type="text" id="rep-ngo-loc" class="input-form" placeholder="Your Location">
+                        <button id="btn-ngo-search" class="btn-primary mt-2">Scan Area</button>
+                    </div>
+                    <h3 class="section-heading">Nearby Critical Reports</h3>
+                    <div id="ngo-nearby-list"></div>
+                </div>
+
+                <!-- AUTHORITY PANEL -->
+                <div id="report-panel-authority" class="report-panel" style="display: none;">
+                    <h3 class="section-heading">All Active Reports (System-Wide)</h3>
+                    <div id="auth-all-reports-list"></div>
+                </div>
+
             </div>
         </section>
 
