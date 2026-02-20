@@ -1,0 +1,10 @@
+{
+  "appId": "com.safemate.app",
+  "appName": "safemate",
+  "webDir": "dist",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}
