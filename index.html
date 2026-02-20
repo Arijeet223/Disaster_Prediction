@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Essential for standard mobile web app rendering -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Flood Companion AI</title>
+    <!-- Use Google Fonts for a clean, modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <!-- Google Maps API is loaded dynamically in app.js using the provided key -->
+</head>
+
+<body>
+
+    <!-- The primary mobile app container (max 480px width) -->
+    <div id="app-container">
+
+        <!-- ==========================================
+         SCREEN 1: SPLASH
+         ========================================== -->
+        <section id="screen-splash" class="screen active">
+            <div class="splash-content">
+                <div class="splash-icon">🌊</div>
+                <h1 class="splash-title">Flood Companion AI</h1>
+                <p class="splash-subtitle">Your personal emergency assistant.</p>
+                <div class="splash-loader"></div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+         SCREEN 2: LOCATION SELECTION (Google Map)
+         ========================================== -->
+        <section id="screen-location" class="screen">
+            <div class="header-bar">
+                <h2>Select Your Location</h2>
+            </div>
+
+            <!-- Google Map container -->
+            <div class="map-wrapper">
+                <div id="google-map-picker"></div>
+                <!-- Center physical crosshair for picking targeting -->
+                <div class="map-crosshair">📍</div>
+
+                <!-- Floating Autocomplete Search -->
+                <div class="map-search-float">
+                    <input id="places-search-input" type="text" placeholder="Search city or village...">
+                </div>
+
+                <!-- GPS Button -->
+                <button id="btn-gps" class="fab-btn floating-gps">🎯</button>
+            </div>
+
+            <div class="bottom-action-panel">
+                <div class="selected-address-text" id="selected-address-display">Drag map to select location</div>
+                <button id="btn-confirm-location" class="btn-primary" disabled>Confirm Location</button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+         SCREEN 3: USER INFORMATION (Name)
+         ========================================== -->
+        <section id="screen-name" class="screen bg-soft">
+            <div class="content-padded form-screen">
+                <div class="icon-header">👤</div>
+                <h2 class="prompt-title">What is your name?</h2>
+                <p class="prompt-subtitle">So I can address you properly during an emergency.</p>
+
+                <input type="text" id="input-user-name" class="input-lg" placeholder="Enter your full name"
+                    autocomplete="name">
+
+                <div class="spacer"></div>
+                <button id="btn-confirm-name" class="btn-primary" disabled>Continue</button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+         SCREEN 4: ROLE SELECTION
+         ========================================== -->
+        <section id="screen-role" class="screen bg-soft">
+            <div class="content-padded form-screen">
+                <div class="icon-header">👋 <span id="welcome-name"></span></div>
+                <h2 class="prompt-title">How are you using this app?</h2>
+                <p class="prompt-subtitle">This helps tailor emergency guidance to your needs.</p>
+
+                <div class="role-grid">
+                    <button class="role-card" data-role="Citizen">
+                        <div class="role-icon">🏠</div>
+                        <div class="role-label">Citizen</div>
+                        <div class="role-desc">I need safety, shelter, and rescue help.</div>
+                    </button>
+                    <button class="role-card" data-role="NGO">
+                        <div class="role-icon">🤝</div>
+                        <div class="role-label">NGO / Volunteer</div>
+                        <div class="role-desc">I am providing relief and rescues.</div>
+                    </button>
+                    <button class="role-card" data-role="Authorities">
+                        <div class="role-icon">🛡️</div>
+                        <div class="role-label">Authorities</div>
+                        <div class="role-desc">NDRF, Police, or Gov Official.</div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+         SCREEN 5: CHATBOT HOME
+         ========================================== -->
+        <section id="screen-chat" class="screen">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar">🌊</div>
+                    <div>
+                        <h3>Flood Companion AI</h3>
+                        <div class="chat-status">🟢 Online & Ready</div>
+                    </div>
+                </div>
+                <button id="btn-nearby-help" class="btn-secondary-sm">🏥 Nearby Help</button>
+            </div>
+
+            <div id="chat-messages" class="chat-messages-scroll">
+                <!-- Populated by chat engine -->
+            </div>
+
+            <div id="chat-chips-container" class="chat-chips-row">
+                <!-- Contextual quick chips go here -->
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Ask about safety, shelters, routing...">
+                <button id="chat-send">➤</button>
+            </div>
+
+            <!-- Floating SOS Button -->
+            <button id="btn-sos" class="fab-btn floating-sos">🆘 SOS</button>
+
+            <!-- SOS Modal overlay -->
+            <div id="sos-modal" class="modal-overlay hidden">
+                <div class="modal-card">
+                    <h3 class="sos-title">🚨 EMERGENCY SOS 🚨</h3>
+                    <p>Tap a number below to dial immediately.</p>
+                    <a href="tel:1078" class="sos-call-btn">🚒 NDRF (1078)</a>
+                    <a href="tel:108" class="sos-call-btn">🚑 Ambulance (108)</a>
+                    <a href="tel:112" class="sos-call-btn red">🆘 National Emergency (112)</a>
+                    <button id="btn-close-sos" class="btn-ghost mt-3">Cancel</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+         SCREEN 6: NEARBY HELP MAP (Google Map)
+         ========================================== -->
+        <section id="screen-help" class="screen">
+            <div class="header-bar">
+                <button id="btn-back-to-chat" class="back-link">← Back</button>
+                <h2>🏥 Nearby Help Centers</h2>
+            </div>
+
+            <!-- The static help map container -->
+            <div id="google-map-help" style="flex: 1; width: 100%;"></div>
+
+            <!-- Panel overlay showing the list of nearby places -->
+            <div class="help-places-panel">
+                <h4 class="places-title">Nearest Hospitals & Shelters</h4>
+                <div id="help-places-list" class="places-scroll-list">
+                    <div class="loading-places">Searching for nearby emergency services...</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
